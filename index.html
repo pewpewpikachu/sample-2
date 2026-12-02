@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay N Explore | Company Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0E2560;
+      --deep: #0A1B47;
+      --accent: #F2A51A;
+      --accent-dark: #D9890B;
+      --pale: #EEF3FB;
+      --text: #1C2540;
+      --muted: #5A6480;
+      --page: #D8DDE8;
+      --white: #fff;
+      --line: #E4EAF5;
+      --font: "Poppins", Arial, sans-serif;
+      --script: "Kaushan Script", cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: var(--navy); }
+
+    .sheet {
+      width: min(1120px, calc(100% - 32px));
+      margin: 30px auto;
+      padding: 40px 48px;
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 12px 36px rgba(10, 27, 71, .12);
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      grid-template-areas: "brand brand" "copy photo";
+      align-items: center;
+      gap: 26px 34px;
+      padding: 30px;
+      border-radius: 15px;
+      background: linear-gradient(125deg, var(--navy), var(--deep));
+      color: var(--white);
+    }
+
+    .brand {
+      grid-area: brand;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand img {
+      width: 175px;
+      max-height: 76px;
+      padding: 7px;
+      object-fit: contain;
+      background: var(--white);
+      border-radius: 8px;
+    }
+
+    .brand-label {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .hero-copy { grid-area: copy; min-width: 0; }
+
+    .kicker, .label {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: var(--font); }
+
+    h1 {
+      color: var(--white);
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .motto {
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-copy p {
+      max-width: 520px;
+      margin-top: 12px;
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .hero-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--deep);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-photo {
+      grid-area: photo;
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      border-radius: 13px;
+      background: url("https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/conference-session-sne.jpg") center / cover no-repeat;
+    }
+
+    .hero-photo span {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(10,27,71,.85);
+      color: var(--white);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    section { min-width: 0; }
+
+    .section-head { margin-bottom: 15px; }
+
+    .label {
+      margin-bottom: 7px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 9px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+
+    .intro, .body-copy {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .intro strong { color: var(--navy); }
+    .intro p + p { margin-top: 8px; }
+
+    .overview, .services, .credentials {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .overview div, .service, .credential {
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--pale);
+    }
+
+    .overview strong, .credential strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .overview span, .credential span {
+      color: var(--text);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .about-grid, .presence {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .about-photo {
+      min-height: 210px;
+      border-radius: 11px;
+      background: url("https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/conference-session-sne.jpg") center / cover no-repeat;
+    }
+
+    .service {
+      background: var(--white);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .service::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 3px;
+      margin-bottom: 9px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .expertise {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 18px;
+      list-style: none;
+    }
+
+    .expertise li {
+      position: relative;
+      padding: 9px 8px 9px 26px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .expertise li::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .presence {
+      min-height: 230px;
+      overflow: hidden;
+      border-radius: 13px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .presence-copy { align-self: center; padding: 25px; }
+    .presence-copy h2 { color: var(--white); }
+    .presence-copy p {
+      margin-top: 10px;
+      color: rgba(255,255,255,.86);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .presence-count {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--deep);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .presence-photo {
+      min-height: 230px;
+      background: url("https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/mountain-view-group.jpg") center / cover no-repeat;
+    }
+
+    .why, .photo-grid, .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .why div {
+      padding: 13px;
+      border-radius: 9px;
+      background: var(--pale);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .photo-card, .gallery-card {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 10px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .photo-card::after, .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 42% 0 0;
+      background: linear-gradient(transparent, rgba(10,27,71,.9));
+    }
+
+    .photo-card span, .gallery-card span {
+      position: absolute;
+      z-index: 1;
+      right: 9px;
+      bottom: 9px;
+      left: 9px;
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .credential { background: var(--white); }
+    .credential strong { text-transform: none; letter-spacing: 0; font-size: 11px; }
+    .credential span { color: var(--muted); font-size: 10px; }
+
+    .closing {
+      padding: 20px;
+      border-radius: 11px;
+      background: var(--pale);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .closing p + p { margin-top: 9px; }
+    .closing a { color: var(--navy); }
+
+    blockquote {
+      margin: 15px 0;
+      padding: 11px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--white);
+      color: var(--navy);
+      font: 15px/1.6 var(--script);
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid #D7E0EF;
+    }
+
+    .contact strong { color: var(--navy); font-size: 15px; }
+    .contact div, .contact a, address { font-size: 10px; line-height: 1.7; }
+    .contact a { display: block; color: var(--navy); }
+    address { color: var(--muted); font-style: normal; }
+
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px 20px;
+      padding: 20px 24px;
+      border-top: 4px solid var(--accent);
+      border-radius: 11px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .footer strong { font-size: 13px; }
+    .footer small { display: block; margin-top: 3px; color: rgba(255,255,255,.78); font-size: 9px; }
+    .footer-links { text-align: right; font-size: 9px; line-height: 1.8; }
+    .footer-links a { color: var(--white); }
+    .footer-tagline {
+      grid-column: 1 / -1;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,.22);
+      color: var(--accent);
+      font: 15px var(--script);
+    }
+
+    /* Version 2: two-column editorial layout */
+    body.v2 .sheet {
+      width: min(1240px, calc(100% - 32px));
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 22px;
+    }
+
+    body.v2 .hero, body.v2 .intro, body.v2 .presence,
+    body.v2 .closing, body.v2 .footer {
+      grid-column: 1 / -1;
+    }
+
+    body.v2 .hero {
+      grid-template-columns: 1fr .7fr;
+      grid-template-areas: "brand photo" "copy photo";
+      gap: 18px 28px;
+    }
+
+    body.v2 .brand { align-items: flex-start; }
+    body.v2 .hero-photo { align-self: stretch; height: 100%; min-height: 240px; aspect-ratio: auto; }
+    body.v2 .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.v2 .why { grid-template-columns: 1fr 1fr; }
+    body.v2 .photo-grid, body.v2 .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.v2 .about-grid { grid-template-columns: 1fr; }
+    body.v2 .about-photo { min-height: 180px; }
+
+    /* Version 3: alternate teal and terracotta palette */
+    body.v3 {
+      --navy: #17434A;
+      --deep: #102F34;
+      --accent: #D87555;
+      --accent-dark: #B9573B;
+      --pale: #F3ECE5;
+      --text: #26383B;
+      --muted: #5B6E70;
+      --page: #E7E3DD;
+      --line: #E8DDD3;
+    }
+
+    body.v3 .sheet {
+      width: min(1240px, calc(100% - 32px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 22px;
+    }
+
+    body.v3 .hero, body.v3 .intro, body.v3 .presence,
+    body.v3 .closing, body.v3 .footer {
+      grid-column: 1 / -1;
+    }
+
+    body.v3 .hero {
+      grid-template-columns: 1fr .8fr;
+      grid-template-areas: "brand brand" "copy photo";
+      background: linear-gradient(125deg, var(--navy), var(--deep));
+    }
+
+    body.v3 .label { background: var(--navy); }
+    body.v3 .presence { background: var(--navy); }
+    body.v3 .presence-count { background: var(--accent); color: var(--deep); }
+    body.v3 .why div, body.v3 .overview div, body.v3 .closing { background: var(--pale); }
+    body.v3 .service { background: var(--white); }
+    body.v3 .footer { background: var(--navy); }
+
+    @media (max-width: 760px) {
+      .sheet { padding: 24px; }
+      .services, .why, .photo-grid, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.v2 .sheet, body.v3 .sheet { display: flex; }
+      body.v2 .hero, body.v3 .hero {
+        grid-template-columns: 1fr;
+        grid-template-areas: "brand" "copy" "photo";
+      }
+      body.v2 .hero-photo { min-height: 200px; }
+    }
+
+    @media (max-width: 520px) {
+      .sheet { width: 100%; margin: 0; padding: 16px; border-radius: 0; gap: 28px; }
+      .hero { grid-template-columns: 1fr; grid-template-areas: "brand" "copy" "photo"; padding: 21px; }
+      .brand img { width: 135px; }
+      .brand-label { max-width: 130px; font-size: 8px; }
+      .about-grid, .presence, .contact { grid-template-columns: 1fr; }
+      .presence-photo { grid-row: 1; min-height: 190px; }
+      .overview, .services, .expertise, .why, .photo-grid, .gallery, .credentials { grid-template-columns: 1fr; }
+      .photo-card, .gallery-card { aspect-ratio: 16 / 10; }
+      .footer { grid-template-columns: 1fr; }
+      .footer-links { text-align: left; }
+      .footer-tagline { grid-column: auto; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body { background: #fff; }
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border-radius: 0;
+        box-shadow: none;
+        break-inside: auto;
+      }
+      .hero, .presence, .closing, .photo-card, .gallery-card, .footer,
+      .overview div, .service, .credential {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<!-- Change v1 to v2 or v3 to switch designs -->
+<body class="v1">
+  <main class="sheet">
+
+    <header class="hero">
+      <div class="brand">
+        <img src="https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/assets/logo-full.png" alt="Stay N Explore Pvt. Ltd. logo">
+        <div class="brand-label">MICE | Events | Travel | Hospitality</div>
+      </div>
+      <div class="hero-copy">
+        <div class="kicker">Your trusted partner in</div>
+        <h1>Travel, Events &amp; Hospitality</h1>
+        <div class="motto">Explore &bull; Experience &bull; Excel</div>
+        <p>A professionally managed travel and event management company, offering hotel, travel and event solutions across India.</p>
+        <a class="hero-link" href="https://www.sne.travel">Visit www.sne.travel</a>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Corporate conference">
+        <span>Hotel, travel and event solutions across India</span>
+      </div>
+    </header>
+
+    <div class="intro">
+      <p>Dear Sir/Ma'am,</p>
+      <p>Greetings from <strong>Stay N Explore Pvt. Ltd.!</strong> At the outset, we take this opportunity to introduce Stay N Explore, a professionally managed travel and event management company. Please find below a brief overview of our organisation for your kind review. You can see more of our work on <a href="https://www.sne.travel">www.sne.travel</a>.</p>
+    </div>
+
+    <section>
+      <div class="section-head"><span class="label">01 — Company</span><h2>Company Overview</h2></div>
+      <div class="overview">
+        <div><strong>Company Name</strong><span>Stay N Explore Pvt. Ltd. (SNE Travel)</span></div>
+        <div><strong>Head Office</strong><span>New Delhi</span></div>
+        <div><strong>Operational Presence</strong><span>PAN-India</span></div>
+        <div><strong>Core Services</strong><span>Hotel Bookings, Travel Management, Conferences &amp; Event Management</span></div>
+        <div><strong>GST Registration</strong><span>Registered in 20 states across India</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">02 — About us</span><h2>Travel and event solutions, managed end to end</h2></div>
+      <div class="about-grid">
+        <p class="body-copy">We specialise in hotel bookings across India and offer complete support for all travel requirements. Our strong network with hotels and resorts across all categories (3★, 4★ and 5★) on a PAN-India basis, combined with our expertise in complete project management, lets us deliver turnkey solutions for conferences, meetings, incentives and events. We are backed by a young, dynamic and highly skilled team.</p>
+        <div class="about-photo" role="img" aria-label="Corporate conference in progress"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">03 — Services</span><h2>Our Key Services</h2></div>
+      <div class="services">
+        <div class="service">Corporate Travel Management</div>
+        <div class="service">Meetings, Incentives, Conferences &amp; Exhibitions (MICE)</div>
+        <div class="service">Corporate Events &amp; Dealer Meets</div>
+        <div class="service">Hotel Bookings at Special Corporate Rates</div>
+        <div class="service">Domestic &amp; International Travel</div>
+        <div class="service">Flight, Visa &amp; Transportation Support</div>
+        <div class="service">Wedding &amp; Destination Management</div>
+        <div class="service">Artist &amp; Celebrity Management</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">04 — Expertise</span><h2>Our Expertise &amp; Services</h2></div>
+      <ul class="expertise">
+        <li>Residential &amp; Day Conferences</li>
+        <li>Conferences, Seminars &amp; Cultural Festivals</li>
+        <li>Group Bookings &amp; Annual Company Meets</li>
+        <li>Award Ceremonies &amp; Private Events</li>
+        <li>Product Launches</li>
+        <li>Corporate Roadshows</li>
+        <li>Online Registration &amp; Delegate Management</li>
+        <li>Registrations &amp; Accreditations</li>
+        <li>Exhibition Management &amp; Stall Space Selling</li>
+        <li>Event Designing, Marketing &amp; Promotions</li>
+        <li>Secretariat Management</li>
+        <li>Association Management Services</li>
+        <li>Tours &amp; Sightseeing</li>
+        <li>Transportation &amp; Logistics</li>
+      </ul>
+    </section>
+
+    <section class="presence">
+      <div class="presence-copy">
+        <span class="label">05 — Our presence</span>
+        <h2>Across India</h2>
+        <p>From metros to emerging destinations, we are closer to you. Our PAN-India operational presence helps us support travel and events across the country.</p>
+        <span class="presence-count">Registered in 20 states</span>
+      </div>
+      <div class="presence-photo" role="img" aria-label="Group enjoying a destination in India"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">06 — Why SNE</span><h2>Why Choose Us?</h2></div>
+      <div class="why">
+        <div>PAN-India operational network</div>
+        <div>Dedicated corporate support</div>
+        <div>Strong hotel &amp; hospitality network</div>
+        <div>Customised, cost-effective solutions</div>
+        <div>Professional execution &amp; service excellence</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">07 — In action</span><h2>Our Expertise in Action</h2></div>
+      <div class="photo-grid">
+        <div class="photo-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/conference-session-sne.jpg')"><span>Grand Corporate Events</span></div>
+        <div class="photo-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/wedding-entrance-setup.jpg')"><span>Destination Weddings — Celebrate Life with Us</span></div>
+        <div class="photo-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/web/airplane-clouds.jpg')"><span>International Travel — Explore the World with Us</span></div>
+        <div class="photo-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/hill-resort-mashobra.jpg')"><span>Hotels &amp; Resorts — Experience the Best</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">08 — Gallery</span><h2>Glimpses of Events We Organised</h2></div>
+      <div class="gallery">
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/ballroom-stage-sne.jpg')"><span>Conference set-up</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/conference-group.jpg')"><span>Annual meet</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/resort-pool-offsite.jpg')"><span>Team offsite</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/jeep-safari-offsite.jpg')"><span>Jeep safari</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/goa-beach-outing.jpg')"><span>Baga Beach, Goa</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/resort-lawn-group.jpg')"><span>Resort offsite</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/trade-fair-satte.jpg')"><span>SATTE trade show</span></div>
+        <div class="gallery-card" style="background-image:url('https://staynexplore.s3.ap-south-1.amazonaws.com/email-assets/brochures/photos/real/award-certificates-group.jpg')"><span>Award ceremony</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="label">09 — Credentials</span><h2>Our Credentials</h2></div>
+      <div class="credentials">
+        <div class="credential"><strong>MSME Registered</strong><span>Ministry of Micro, Small and Medium Enterprises.</span></div>
+        <div class="credential"><strong>Ministry of Corporate Affairs</strong><span>Company registration with the Ministry of Corporate Affairs.</span></div>
+        <div class="credential"><strong>Registered Trade Mark</strong><span>Trade Marks Act 1999, TM No. 4993648.</span></div>
+        <div class="credential"><strong>ICPB Member</strong><span>India Convention Promotion Bureau.</span></div>
+        <div class="credential"><strong>IATO Member</strong><span>Indian Association of Tour Operators.</span></div>
+        <div class="credential"><strong>ADTOI Member</strong><span>Association of Domestic Tour Operators of India.</span></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p>Our website, <a href="https://www.sne.travel">www.sne.travel</a>, explains our expertise in conferences, meetings, incentives and events in more detail. For any queries or information, please feel free to contact us.</p>
+      <p>We look forward to a long-term business association with your esteemed organisation and assure you of our best services at all times.</p>
+      <blockquote>“Because quality is never an accident; it is always the result of intelligent effort.”</blockquote>
+      <p>Hoping for a positive response. A line in confirmation shall be highly appreciated.</p>
+      <div class="contact">
+        <div>
+          <span class="label">Let's Explore Together...</span>
+          <strong>Amarnath Rai</strong><br>
+          Managing Director &amp; Founder<br>
+          Stay N Explore Pvt. Ltd.
+        </div>
+        <div>
+          <a href="tel:+919999281150">+91 99992 81150</a>
+          <a href="mailto:amarnath@sne.travel">amarnath@sne.travel</a>
+          <a href="https://www.sne.travel">www.sne.travel</a>
+          <address>23/663, Second Floor, Madangir,<br>New Delhi 110062</address>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Stay N Explore Pvt. Ltd.</strong>
+        <small>MICE | Events | Travel | Hospitality</small>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+919999281150">+91 99992 81150</a><br>
+        <a href="mailto:amarnath@sne.travel">amarnath@sne.travel</a><br>
+        <a href="https://www.sne.travel">www.sne.travel</a>
+      </div>
+      <div class="footer-tagline">Turning Your Plans into Memorable Experiences...</div>
+    </footer>
+
+  </main>
+</body>
+</html>
